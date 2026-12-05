@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xavcomm’27 — Tapestry of Stories | Dept. of Mass Communication, SXUK</title>
+  <meta
+    name="description"
+    content="Xavcomm’27 (5th Edition) — Tapestry of Stories. Annual inter-college and university fest hosted by the Department of Mass Communication, St. Xavier’s University, Kolkata on 29th & 30th January 2027."
+  />
+
+  <!-- Editorial & Classical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Persistent Graphical Background Throughout the Entire Website -->
+  <div class="graphical-backdrop" aria-hidden="true">
+    <canvas id="tapestry-canvas"></canvas>
+    <div class="backdrop-vignette"></div>
+    <div class="backdrop-grain"></div>
+
+    <!-- Left & Right Vintage 35mm Filmstrip Rails -->
+    <div class="filmstrip-rail filmstrip-left"></div>
+    <div class="filmstrip-rail filmstrip-right"></div>
+
+    <!-- Kolkata Heritage & Tapestry Architectural SVG Backdrop -->
+    <svg
+      class="kolkata-skyline-svg"
+      viewBox="0 0 1440 420"
+      preserveAspectRatio="xMidYMax slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8b1e1e" stop-opacity="0" />
+          <stop offset="55%" stop-color="#4e1814" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#120c0a" stop-opacity="0.95" />
+        </linearGradient>
+        <radialGradient id="lampGlowLeft" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f5c26b" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="#d4933b" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#d4933b" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="crimsonSun" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#a82424" stop-opacity="0.34" />
+          <stop offset="70%" stop-color="#7c1616" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#7c1616" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <rect width="1440" height="420" fill="url(#skyGlow)" />
+      <circle cx="720" cy="185" r="175" fill="url(#crimsonSun)" />
+
+      <!-- Flowing Tapestry Ribbons -->
+      <path
+        d="M -40 120 C 210 30, 390 250, 680 140 C 960 35, 1180 220, 1490 95"
+        fill="none"
+        stroke="rgba(212, 163, 89, 0.14)"
+        stroke-width="2"
+      />
+      <path
+        d="M -40 145 C 230 65, 420 275, 700 165 C 980 65, 1210 245, 1490 120"
+        fill="none"
+        stroke="rgba(168, 36, 36, 0.22)"
+        stroke-width="3"
+        stroke-dasharray="8 6"
+      />
+
+      <!-- Birds in Flight -->
+      <g fill="none" stroke="rgba(235, 217, 190, 0.24)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M 410 102 Q 418 92 426 102 Q 434 92 442 102" />
+        <path d="M 455 86 Q 461 78 467 86 Q 473 78 479 86" />
+        <path d="M 980 95 Q 988 85 996 95 Q 1004 85 1012 95" />
+        <path d="M 1030 112 Q 1036 105 1042 112 Q 1048 105 1054 112" />
+      </g>
+
+      <!-- Victoria Memorial Silhouette (Left-Center) -->
+      <g fill="rgba(18, 12, 10, 0.85)" stroke="rgba(212, 163, 89, 0.16)" stroke-width="1">
+        <rect x="65" y="315" width="330" height="75" />
+        <rect x="115" y="285" width="230" height="32" />
+        <!-- Central Dome -->
+        <path d="M 190 285 L 190 242 C 190 205, 270 205, 270 242 L 270 285 Z" />
+        <rect x="226" y="190" width="8" height="22" />
+        <circle cx="230" cy="187" r="4" fill="rgba(212, 163, 89, 0.3)" />
+        <!-- Corner Cupolas -->
+        <path d="M 110 285 L 110 260 C 110 246, 134 246, 134 260 L 134 285 Z" />
+        <path d="M 326 285 L 326 260 C 326 246, 350 246, 350 260 L 350 285 Z" />
+        <!-- Arches -->
+        <path d="M 205 370 L 205 335 A 25 25 0 0 1 255 335 L 255 370 Z" fill="rgba(212, 163, 89, 0.08)" />
+      </g>
+
+      <!-- Howrah Bridge Truss Silhouette (Right-Center) -->
+      <g stroke="rgba(212, 163, 89, 0.19)" stroke-width="1.4" fill="none">
+        <!-- Main Towers -->
+        <path d="M 880 390 L 905 225 L 928 225 L 950 390" fill="rgba(18,12,10,0.75)" />
+        <path d="M 1210 390 L 1235 225 L 1258 225 L 1280 390" fill="rgba(18,12,10,0.75)" />
+        <!-- Cantilever Span -->
+        <path d="M 740 340 Q 830 275 916 225 Q 1082 295 1246 225 Q 1340 275 1430 340" />
+        <line x1="720" y1="342" x2="1440" y2="342" stroke-width="2.2" />
+        <!-- Truss Webbing -->
+        <path d="M 916 225 L 970 342 L 1015 268 L 1060 342 L 1105 276 L 1150 342 L 1195 268 L 1246 225" />
+        <path d="M 780 342 L 835 292 L 885 342" />
+        <path d="M 1275 342 L 1325 292 L 1380 342" />
+      </g>
+
+      <!-- Antique Streetlamps (Glowing Accents) -->
+      <circle cx="1370" cy="210" r="65" fill="url(#lampGlowLeft)" />
+      <g stroke="rgba(212, 163, 89, 0.35)" stroke-width="2" fill="rgba(245, 194, 107, 0.55)">
+        <line x1="1370" y1="420" x2="1370" y2="225" stroke-width="3" />
+        <polygon points="1358,225 1382,225 1377,202 1363,202" />
+        <polygon points="1360,202 1380,202 1370,192" fill="rgba(212, 163, 89, 0.4)" />
+      </g>
+
+      <circle cx="58" cy="240" r="55" fill="url(#lampGlowLeft)" />
+      <g stroke="rgba(212, 163, 89, 0.35)" stroke-width="2" fill="rgba(245, 194, 107, 0.5)">
+        <line x1="58" y1="420" x2="58" y2="255" stroke-width="3" />
+        <polygon points="48,255 68,255 64,234 52,234" />
+      </g>
+
+      <!-- Hooghly River Shimmer -->
+      <rect x="0" y="388" width="1440" height="32" fill="rgba(10, 7, 6, 0.9)" />
+      <g stroke="rgba(212, 163, 89, 0.14)" stroke-width="1">
+        <line x1="120" y1="398" x2="310" y2="398" />
+        <line x1="480" y1="406" x2="640" y2="406" />
+        <line x1="890" y1="399" x2="1120" y2="399" />
+        <line x1="1220" y1="409" x2="1360" y2="409" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <button class="brand-lockup" data-tab-target="home" aria-label="Xavcomm 27 Home">
+        <!-- SXUK Crest Emblem -->
+        <span class="emblem-crest" title="St. Xavier’s University, Kolkata">
+          <img
+            src="assets/sxuk-logo.jpg"
+            alt="St. Xavier’s University, Kolkata Logo"
+            class="sxuk-logo-img"
+          />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">XAVCOMM’27</span>
+          <span class="brand-sub">Dept. of Mass Communication • SXUK</span>
+        </span>
+        <!-- Mass Comm Eye Emblem -->
+        <span class="emblem-eye" title="Department of Mass Communication">
+          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+            <circle cx="32" cy="32" r="28" fill="#d32f2f" />
+            <path d="M 10 32 Q 32 14 54 32 Q 32 50 10 32 Z" fill="#ffffff" />
+            <circle cx="32" cy="32" r="9.5" fill="#173f78" />
+            <circle cx="32" cy="32" r="4.2" fill="#0d1321" />
+            <circle cx="35" cy="29" r="1.8" fill="#ffffff" />
+          </svg>
+        </span>
+      </button>
+
+      <button
+        class="mobile-nav-toggle"
+        id="mobile-nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main Sections">
+        <button class="nav-tab is-active" data-tab-target="home">Home</button>
+        <button class="nav-tab" data-tab-target="about">About SXUK &amp; Mass Comm</button>
+        <button class="nav-tab nav-tab-accent" data-tab-target="events">Events (15)</button>
+        <button class="nav-tab" data-tab-target="theme">Theme</button>
+        <button class="nav-tab" data-tab-target="poster">Official Poster</button>
+        <button class="nav-tab" data-tab-target="past-events">Past Events &amp; Stars</button>
+        <button class="nav-tab" data-tab-target="team">Meet the Team</button>
+        <button class="nav-tab" data-tab-target="sponsorship">Sponsorship</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area (Tabbed Views) -->
+  <main class="main-shell" id="main-content">
+    <!-- ==================== 1. LANDING PAGE (HOME) ==================== -->
+    <section class="tab-panel is-active" id="tab-home" data-tab="home" aria-labelledby="home-title">
+      <div class="hero-stage">
+        <div class="hero-ornament-line">
+          <span>St. Xavier’s University, Kolkata</span>
+          <span class="dot-sep">✦</span>
+          <span>Department of Mass Communication</span>
+        </div>
+        <p class="hero-association">
+          In association with <strong>St. Xavier’s University Kolkata Alumni Association</strong>
+        </p>
+
+        <div class="hero-title-wrap">
+          <span class="edition-pill">5th Edition • Inter-College &amp; University Departmental Fest</span>
+          <h1 id="home-title" class="hero-title">
+            XAVCOMM<span class="gold-year">’27</span>
+          </h1>
+          <p class="hero-theme-script">Tapestry of Stories</p>
+          <p class="hero-lead">
+            A two-day confluence of journalism, cinema, theatre, photography, advertising, and voice —
+            weaving diverse perspectives into one unforgettable narrative.
+          </p>
+        </div>
+
+        <!-- Date Badges -->
+        <div class="date-ribbon">
+          <div class="date-chip">
+            <span class="date-chip-label">Fest Commences</span>
+            <strong class="date-chip-value">29th &amp; 30th January, 2027</strong>
+          </div>
+          <div class="date-chip date-chip-highlight">
+            <span class="date-chip-label">All 15 Competitive Events</span>
+            <strong class="date-chip-value">30th January, 2027</strong>
+          </div>
+        </div>
+
+        <!-- Live Countdown Timer -->
+        <div class="countdown-card" aria-label="Countdown to Xavcomm 27">
+          <div class="countdown-header">
+            <span class="countdown-dot"></span>
+            <span id="countdown-status-label">Countdown to Fest Commencement • 29th January 2027 (09:00 IST)</span>
+          </div>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="cd-unit">
+              <span class="cd-number" id="cd-days">--</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+              <span class="cd-number" id="cd-hours">--</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+              <span class="cd-number" id="cd-minutes">--</span>
+              <span class="cd-label">Minutes</span>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+              <span class="cd-number" id="cd-seconds">--</span>
+              <span class="cd-label">Seconds</span>
+            </div>
+          </div>
+          <p class="countdown-sub" id="countdown-events-sub">
+            Competitive Events Day: <strong>30th January 2027</strong> • Rajarhat Campus, Kolkata
+          </p>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="hero-actions">
+          <button class="btn btn-gold-lg hero-events-cta" data-tab-target="events">
+            ★ Explore All 15 Events &amp; Register (30th Jan) →
+          </button>
+          <button class="btn btn-outline" data-tab-target="poster">
+            View Official Poster
+          </button>
+        </div>
+
+        <!-- Official External Portals -->
+        <div class="official-links-strip">
+          <a
+            href="https://www.instagram.com/masscomm_sxu?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-pill"
+          >
+            <span>📸</span> @masscomm_sxu on Instagram ↗
+          </a>
+          <a
+            href="https://linktr.ee/xavcomm2027"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="portal-pill"
+          >
+            <span>🔗</span> Official Registration Linktree ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Tab Directory on Landing Page -->
+      <section class="landing-directory" aria-label="Explore Xavcomm 27 Sections">
+        <div class="section-heading-row">
+          <span class="eyebrow">Navigate the Tapestry</span>
+          <h2>Discover Xavcomm’27</h2>
+        </div>
+
+        <div class="directory-grid">
+          <button class="dir-card" data-tab-target="about">
+            <span class="dir-num">01</span>
+            <h3>About SXUK &amp; Mass Comm</h3>
+            <p>Explore St. Xavier’s University Kolkata’s Jesuit legacy, the Department of Mass Communication, and Xavcomm’27.</p>
+            <span class="dir-cta">Open Section →</span>
+          </button>
+
+          <button class="dir-card" data-tab-target="theme">
+            <span class="dir-num">02</span>
+            <h3>Theme: Tapestry of Stories</h3>
+            <p>Discover how journalism, filmmaking, theatre, and visual art weave diverse human narratives together.</p>
+            <span class="dir-cta">Explore Theme →</span>
+          </button>
+
+          <button class="dir-card" data-tab-target="poster">
+            <span class="dir-num">03</span>
+            <h3>Official Poster</h3>
+            <p>View the Xavcomm’27 Tapestry of Stories official visual showcase and artistic symbolism.</p>
+            <span class="dir-cta">View Poster →</span>
+          </button>
+
+          <button class="dir-card" data-tab-target="past-events">
+            <span class="dir-num">04</span>
+            <h3>Past Events &amp; Stars</h3>
+            <p>Relive iconic moments featuring Shreya Jain, Dr. Shashi Tharoor, Tatrix, Yellow Taxi, and Asees Kaur.</p>
+            <span class="dir-cta">See Highlights →</span>
+          </button>
+
+          <button class="dir-card" data-tab-target="team">
+            <span class="dir-num">05</span>
+            <h3>Meet the Team</h3>
+            <p>Student coordinators, creative leads, and organising committee directory (coming soon).</p>
+            <span class="dir-cta">View Section →</span>
+          </button>
+
+          <button class="dir-card dir-card-featured" data-tab-target="events">
+            <span class="dir-num">06</span>
+            <h3>15 Events &amp; Registrations</h3>
+            <p>Browse all 15 individual event tabs on 30th Jan 2027, rules, event heads, and direct Google Form links.</p>
+            <span class="dir-cta">Enter Events Arena →</span>
+          </button>
+
+          <button class="dir-card" data-tab-target="sponsorship">
+            <span class="dir-num">07</span>
+            <h3>Sponsorship</h3>
+            <p>Partner with Xavcomm’27 via our dedicated Sponsorship Portal link and brand collaboration desk.</p>
+            <span class="dir-cta">Go to Sponsorship →</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. ABOUT SXUK & MASS COMM ==================== -->
+    <section class="tab-panel" id="tab-about" data-tab="about" aria-labelledby="about-heading">
+      <div class="panel-header">
+        <span class="eyebrow">Heritage &amp; Academic Excellence</span>
+        <h2 id="about-heading">About SXUK &amp; Mass Communication</h2>
+        <p class="panel-subtitle">
+          Rooted in the Jesuit motto <em>“Nihil Ultra”</em> — forming men and women for others in the heart of New Town, Kolkata.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <!-- About SXUK -->
+        <article class="editorial-card">
+          <div class="card-badge-row">
+            <span class="tag-gold">The University</span>
+          </div>
+          <h3>St. Xavier’s University, Kolkata (SXUK)</h3>
+          <div id="about-sxuk-body" class="prose-stack"></div>
+          <div id="sxuk-milestones" class="milestone-grid"></div>
+        </article>
+
+        <!-- About Dept of Mass Communication -->
+        <article class="editorial-card">
+          <div class="card-badge-row">
+            <span class="tag-crimson">The Host Department</span>
+            <a
+              href="https://www.instagram.com/masscomm_sxu?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-ext-link"
+            >
+              @masscomm_sxu ↗
+            </a>
+          </div>
+          <h3>Department of Mass Communication</h3>
+          <p class="card-kicker">Faculty of Arts and Social Studies • Established 2017</p>
+          <div id="about-masscomm-body" class="prose-stack"></div>
+          <ul id="masscomm-highlights" class="check-list"></ul>
+        </article>
+      </div>
+
+      <!-- About Xavcomm’27 + Conveners -->
+      <article class="editorial-card editorial-card-wide">
+        <div class="card-badge-row">
+          <span class="tag-gold">The Departmental Fest</span>
+          <span class="tag-outline">29th &amp; 30th January, 2027</span>
+        </div>
+        <h3>Xavcomm’27 — 5th Edition</h3>
+        <div id="about-xavcomm-body" class="prose-stack"></div>
+
+        <div class="conveners-strip" id="conveners-strip"></div>
+
+        <div class="about-cta-bar">
+          <a
+            href="https://www.instagram.com/masscomm_sxu?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-crimson"
+          >
+            Mass Comm Official Instagram ↗
+          </a>
+          <button class="btn btn-primary" data-tab-target="events">
+            Browse All 15 Events →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== 3. THEME ==================== -->
+    <section class="tab-panel" id="tab-theme" data-tab="theme" aria-labelledby="theme-heading">
+      <div class="panel-header">
+        <span class="eyebrow">The Central Motif</span>
+        <h2 id="theme-heading">Tapestry of Stories</h2>
+        <p class="panel-subtitle">People • Perspectives • Media • Culture • Stories • Change</p>
+      </div>
+
+      <div class="theme-hero-card">
+        <div class="theme-artwork-wrap">
+          <!-- Bespoke SVG Tapestry Loom Visual -->
+          <svg viewBox="0 0 560 360" class="theme-loom-svg" role="img" aria-label="Tapestry of Stories Visual Motif">
+            <defs>
+              <linearGradient id="loomBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#221512" />
+                <stop offset="100%" stop-color="#110b09" />
+              </linearGradient>
+              <linearGradient id="goldThread" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8b5a2b" />
+                <stop offset="50%" stop-color="#f2c97d" />
+                <stop offset="100%" stop-color="#c9964c" />
+              </linearGradient>
+              <linearGradient id="redThread" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#691212" />
+                <stop offset="50%" stop-color="#b82929" />
+                <stop offset="100%" stop-color="#7c1616" />
+              </linearGradient>
+            </defs>
+            <rect width="560" height="360" rx="16" fill="url(#loomBg)" stroke="rgba(212,163,89,0.28)" />
+            <circle cx="280" cy="180" r="105" fill="#8b1e1e" opacity="0.22" />
+            <circle cx="280" cy="180" r="105" fill="none" stroke="rgba(212,163,89,0.35)" stroke-dasharray="5 5" />
+
+            <!-- Interwoven Threads -->
+            <path d="M 20 80 C 160 10, 220 290, 350 140 C 440 40, 500 220, 545 120" fill="none" stroke="url(#redThread)" stroke-width="14" opacity="0.88" />
+            <path d="M 15 260 C 150 320, 220 70, 360 210 C 445 295, 500 130, 545 245" fill="none" stroke="url(#goldThread)" stroke-width="6" opacity="0.85" />
+            <path d="M 20 175 C 145 105, 250 250, 385 110 C 465 30, 515 185, 545 170" fill="none" stroke="#f5ead6" stroke-width="2.5" opacity="0.5" />
+
+            <!-- Symbolic Medallions along the Tapestry -->
+            <g transform="translate(135,140)">
+              <circle r="30" fill="#18100e" stroke="#d4a359" stroke-width="2" />
+              <!-- Camera Lens Icon -->
+              <rect x="-13" y="-9" width="26" height="18" rx="3" fill="none" stroke="#f5ead6" stroke-width="1.8" />
+              <circle cx="0" cy="0" r="5.5" fill="none" stroke="#d4a359" stroke-width="1.8" />
+            </g>
+            <g transform="translate(280,180)">
+              <circle r="40" fill="#18100e" stroke="#d4a359" stroke-width="2.5" />
+              <!-- Nib / Quill Icon -->
+              <path d="M 0 -20 L 11 4 L 0 20 L -11 4 Z" fill="#8b1e1e" stroke="#f5ead6" stroke-width="1.5" />
+              <circle cx="0" cy="-2" r="2.6" fill="#f5ead6" />
+            </g>
+            <g transform="translate(425,140)">
+              <circle r="30" fill="#18100e" stroke="#d4a359" stroke-width="2" />
+              <!-- Broadcast Microphone Icon -->
+              <rect x="-6" y="-13" width="12" height="17" rx="6" fill="none" stroke="#f5ead6" stroke-width="1.8" />
+              <path d="M -11 -2 A 11 11 0 0 0 11 -2 M 0 9 L 0 15" fill="none" stroke="#d4a359" stroke-width="1.8" />
+            </g>
+
+            <!-- Captions inside Artwork -->
+            <text x="280" y="318" text-anchor="middle" fill="#e9d9be" font-family="Cinzel, serif" font-size="14" letter-spacing="4">
+              EVERY VOICE • ONE TAPESTRY
+            </text>
+          </svg>
+        </div>
+
+        <div class="theme-copy-wrap">
+          <span class="tag-crimson">Xavcomm’27 Narrative Vision</span>
+          <h3>Weaving Art, Truth &amp; Expression</h3>
+          <div id="theme-paragraphs" class="prose-stack"></div>
+        </div>
+      </div>
+
+      <div id="theme-threads-grid" class="threads-grid"></div>
+    </section>
+
+    <!-- ==================== 4. OFFICIAL POSTER ==================== -->
+    <section class="tab-panel" id="tab-poster" data-tab="poster" aria-labelledby="poster-heading">
+      <div class="panel-header">
+        <span class="eyebrow">Visual Identity</span>
+        <h2 id="poster-heading">Official Poster — Xavcomm’27</h2>
+        <p class="panel-subtitle">
+          “Tapestry of Stories” • Inter-College &amp; University Departmental Fest • 29th — 30th January 2027
+        </p>
+      </div>
+
+      <div class="poster-showcase-layout">
+        <!-- Official Poster Display -->
+        <div class="poster-frame-outer" id="poster-frame-outer">
+          <img
+            id="official-poster-image"
+            class="official-poster-img"
+            src="assets/official-poster.png"
+            alt="Xavcomm’27 Official Poster — Tapestry of Stories"
+          />
+          <div class="official-poster-sheet" id="official-poster-sheet" hidden>
+            <!-- Poster Header -->
+            <div class="poster-top-bar">
+              <svg viewBox="0 0 64 64" class="poster-crest" aria-label="SXUK Crest">
+                <circle cx="32" cy="32" r="29" fill="#1b1411" stroke="#c9964c" stroke-width="3" />
+                <path d="M 20 19 L 44 19 L 44 36 C 44 45 32 51 32 51 C 32 51 20 45 20 36 Z" fill="#f5ead6" stroke="#c9964c" stroke-width="1.5" />
+                <path d="M 32 19 L 32 50 M 20 32 L 44 32" stroke="#8b1e1e" stroke-width="2" />
+              </svg>
+              <div class="poster-org-text">
+                <div class="poster-uni">St. Xavier’s University, Kolkata</div>
+                <div class="poster-dept">DEPARTMENT OF MASS COMMUNICATION</div>
+                <div class="poster-assoc">in association with</div>
+                <div class="poster-alumni">St. Xavier’s University Kolkata Alumni Association</div>
+              </div>
+              <svg viewBox="0 0 64 64" class="poster-eye" aria-label="Mass Comm Eye Logo">
+                <circle cx="32" cy="32" r="28" fill="#d32f2f" />
+                <path d="M 10 32 Q 32 14 54 32 Q 32 50 10 32 Z" fill="#ffffff" />
+                <circle cx="32" cy="32" r="9.5" fill="#173f78" />
+                <circle cx="32" cy="32" r="4" fill="#0d1321" />
+              </svg>
+            </div>
+
+            <!-- Upper Collage Scene (Victoria Memorial, Crimson Moon, Cinematographer, Howrah Bridge) -->
+            <div class="poster-upper-collage">
+              <svg viewBox="0 0 600 220" class="poster-collage-svg" aria-hidden="true">
+                <!-- Parchment background & halftone texture -->
+                <rect width="600" height="220" fill="#dfd0b4" />
+                <!-- Crimson Moon Disc -->
+                <circle cx="290" cy="115" r="78" fill="#9c2222" opacity="0.9" />
+                <!-- Streetlamp -->
+                <rect x="248" y="45" width="4" height="170" fill="#1a1411" />
+                <polygon points="241,58 259,58 256,42 244,42" fill="#1a1411" />
+                <!-- Victoria Memorial -->
+                <g fill="#2c241e" opacity="0.88">
+                  <rect x="25" y="155" width="180" height="55" />
+                  <rect x="52" y="138" width="126" height="18" />
+                  <path d="M 92 138 L 92 108 C 92 84, 138 84, 138 108 L 138 138 Z" />
+                  <rect x="113" y="76" width="4" height="14" />
+                </g>
+                <!-- Howrah Bridge -->
+                <g stroke="#241d18" stroke-width="2" fill="none">
+                  <path d="M 415 210 L 426 112 L 436 112 L 446 210" fill="#241d18" />
+                  <path d="M 548 210 L 559 112 L 569 112 L 580 210" fill="#241d18" />
+                  <path d="M 380 185 L 431 112 L 495 152 L 564 112 L 598 165" />
+                  <line x1="365" y1="185" x2="600" y2="185" stroke-width="2.5" />
+                </g>
+                <!-- Silhouetted Cinematographer with Camera -->
+                <g fill="#16110e">
+                  <circle cx="295" cy="126" r="24" />
+                  <path d="M 248 220 C 252 162, 338 162, 344 220 Z" />
+                  <!-- Film Camera -->
+                  <rect x="332" y="106" width="48" height="32" rx="4" />
+                  <polygon points="380,114 402,104 402,140 380,130" />
+                  <circle cx="346" cy="96" r="10" />
+                  <circle cx="366" cy="96" r="10" />
+                </g>
+                <!-- Birds -->
+                <g fill="none" stroke="#1b1411" stroke-width="1.8">
+                  <path d="M 195 75 Q 202 68 209 75 Q 216 68 223 75" />
+                  <path d="M 520 68 Q 526 62 532 68 Q 538 62 544 68" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Torn Crimson Centerpiece Banner -->
+            <div class="poster-crimson-banner">
+              <div class="poster-title-main">
+                <span class="pt-cream">XAV</span><span class="pt-black">COMM</span><span class="pt-cream">’27</span>
+              </div>
+              <div class="poster-theme-italic">Tapestry of Stories</div>
+              <div class="poster-subtitle-rule">
+                <span></span>
+                <em>INTER-COLLEGE &amp; UNIVERSITY DEPARTMENTAL FEST</em>
+                <span></span>
+              </div>
+            </div>
+
+            <!-- Lower Collage: Clapperboard, Film Reel, Notebook & Fountain Pen -->
+            <div class="poster-lower-collage">
+              <div class="poster-props-left">
+                <svg viewBox="0 0 180 120" width="160" height="106" aria-hidden="true">
+                  <!-- Film Reel -->
+                  <circle cx="105" cy="64" r="38" fill="#1e1815" stroke="#c9964c" stroke-width="3" />
+                  <circle cx="105" cy="64" r="10" fill="#dfd0b4" />
+                  <circle cx="105" cy="39" r="7" fill="#dfd0b4" />
+                  <circle cx="105" cy="89" r="7" fill="#dfd0b4" />
+                  <circle cx="80" cy="64" r="7" fill="#dfd0b4" />
+                  <circle cx="130" cy="64" r="7" fill="#dfd0b4" />
+                  <!-- Clapperboard -->
+                  <g transform="translate(14,42) rotate(-14)">
+                    <rect x="0" y="14" width="66" height="44" fill="#1b1411" stroke="#f5ead6" stroke-width="1.5" />
+                    <rect x="0" y="0" width="66" height="14" fill="#8b1e1e" stroke="#f5ead6" stroke-width="1.5" />
+                    <line x1="12" y1="0" x2="22" y2="14" stroke="#f5ead6" stroke-width="2" />
+                    <line x1="30" y1="0" x2="40" y2="14" stroke="#f5ead6" stroke-width="2" />
+                    <line x1="48" y1="0" x2="58" y2="14" stroke="#f5ead6" stroke-width="2" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="poster-notebook-card">
+                <div class="notebook-spiral"></div>
+                <div class="notebook-lines">
+                  <span class="nb-word">Stories</span>
+                  <span class="nb-word nb-bold">People</span>
+                  <span class="nb-word">Change</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Poster Footer Dates -->
+            <div class="poster-footer-dates">
+              <div class="poster-date-nums">29<sup>th</sup> — 30<sup>th</sup></div>
+              <div class="poster-month-badge">J A N U A R Y</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Poster Details & Controls -->
+        <aside class="poster-meta-panel">
+          <div class="editorial-card">
+            <span class="tag-gold">Official Fest Poster</span>
+            <h3>Tapestry of Stories</h3>
+            <p>
+              The official Xavcomm’27 poster brings together Kolkata’s iconic heritage — the
+              Victoria Memorial and Howrah Bridge — with the tools of modern storytelling: the cinema
+              camera, 35mm film reels, clapperboard, and journalist’s notebook inscribed with
+              <em>“Stories • People • Change”</em>.
+            </p>
+            <ul class="meta-fact-list">
+              <li><strong>Fest Dates:</strong> 29th &amp; 30th January, 2027</li>
+              <li><strong>Events Day:</strong> 30th January, 2027 (All 15 Competitions)</li>
+              <li><strong>Host:</strong> Department of Mass Communication, SXUK</li>
+              <li><strong>In Association With:</strong> SXUK Alumni Association</li>
+            </ul>
+
+            <div class="poster-actions">
+              <button class="btn btn-primary" id="poster-zoom-btn">
+                Expand Poster View
+              </button>
+              <button class="btn btn-crimson" data-tab-target="events">
+                Register for Events →
+              </button>
+              <a
+                class="btn btn-outline"
+                href="https://drive.google.com/drive/folders/1M74BNNZ7Hd9S-WhBia_aFvF_GoNxLIJF"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Event Brochure Drive ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PAST EVENTS & STARS ==================== -->
+    <section class="tab-panel" id="tab-past-events" data-tab="past-events" aria-labelledby="past-heading">
+      <div class="panel-header">
+        <span class="eyebrow">Legacy &amp; Spotlight Moments</span>
+        <h2 id="past-heading">Past Events &amp; Stars</h2>
+        <p class="panel-subtitle" id="past-events-intro"></p>
+      </div>
+
+      <!-- Edition & Fest Stats -->
+      <div id="past-stats-grid" class="stats-banner"></div>
+
+      <!-- Star Appearances Cards (From Sponsorship Brochure Page 4) -->
+      <div id="past-stars-grid" class="stars-grid"></div>
+    </section>
+
+    <!-- ==================== 6. MEET THE TEAM ==================== -->
+    <section class="tab-panel" id="tab-team" data-tab="team" aria-labelledby="team-heading">
+      <div class="panel-header">
+        <span class="eyebrow">Organising Committee</span>
+        <h2 id="team-heading">Meet the Team</h2>
+        <p class="panel-subtitle">
+          The Executive Core, Core Committee, and Event Heads behind Xavcomm’27 — Department of Mass Communication, St. Xavier’s University, Kolkata.
+        </p>
+      </div>
+
+      <div id="team-sections-container" class="team-sections-container"></div>
+    </section>
+
+    <!-- ==================== 7. EVENTS (15 EVENTS + COLLEGE REP HIGHLIGHT) ==================== -->
+    <section class="tab-panel" id="tab-events" data-tab="events" aria-labelledby="events-heading">
+      <div class="panel-header">
+        <span class="eyebrow">30th January 2027 • 15 Curated Competitions</span>
+        <h2 id="events-heading">Events &amp; Registrations</h2>
+        <p class="panel-subtitle">
+          Xavcomm’27 commences on 29th &amp; 30th January 2027; all 15 inter-college events take place on <strong>30th January 2027</strong>.
+        </p>
+      </div>
+
+      <!-- Highlighted College Representatives Registration Banner Tab -->
+      <div class="college-rep-highlight" role="region" aria-label="College Representatives Registration">
+        <div class="cr-badge">★ MANDATORY / HIGHLIGHTED REGISTRATION</div>
+        <div class="cr-body">
+          <div class="cr-text">
+            <h3>College Representatives Registration</h3>
+            <p>
+              Every participating college, university, or institution is requested to complete the
+              official <strong>College Representatives Registration</strong> form for contingent
+              coordination, campus entry verification, and emergency kit protocols.
+            </p>
+          </div>
+          <div class="cr-actions">
+            <a
+              href="https://forms.gle/8692WxfpEBF1BT6EA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-gold-lg"
+            >
+              College Representatives Registration ↗
+            </a>
+            <button class="btn btn-outline-light" id="toggle-general-rules-btn" aria-expanded="false">
+              General Rules &amp; Campus Safety
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible General Rules & Regulations (from Event Brochure pp. 4-6) -->
+      <div class="general-rules-drawer" id="general-rules-drawer" hidden>
+        <div class="rules-drawer-inner">
+          <div class="rules-drawer-head">
+            <h4>General Rules, Code of Conduct &amp; Campus Security Guidelines</h4>
+            <a
+              href="https://drive.google.com/drive/folders/1M74BNNZ7Hd9S-WhBia_aFvF_GoNxLIJF"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-ext-link"
+            >
+              Download Full Event Brochure ↗
+            </a>
+          </div>
+          <div class="rules-three-col" id="general-rules-content"></div>
+        </div>
+      </div>
+
+      <!-- Interactive 15-Event Workspace: Left/Top Event Tabs + Active Event Detail Panel -->
+      <div class="events-workbench">
+        <div class="events-sidebar">
+          <div class="events-filter-bar">
+            <input
+              type="search"
+              id="event-search-input"
+              class="event-search"
+              placeholder="Search 15 events (e.g. Rap, Podcast, Film)..."
+              aria-label="Search events"
+            />
+            <div class="category-pills" role="group" aria-label="Filter by event category">
+              <button class="cat-pill is-active" data-cat="all">All (15)</button>
+              <button class="cat-pill" data-cat="Group">Group</button>
+              <button class="cat-pill" data-cat="Solo">Solo</button>
+              <button class="cat-pill" data-cat="Flagship">Flagship</button>
+            </div>
+          </div>
+
+          <!-- 15 Separate Event Tabs -->
+          <div
+            class="event-tabs-list"
+            id="event-tabs-list"
+            role="tablist"
+            aria-label="15 Xavcomm 27 Events"
+          ></div>
+        </div>
+
+        <!-- Active Event Details Card -->
+        <article
+          class="event-detail-stage"
+          id="event-detail-stage"
+          role="tabpanel"
+          aria-live="polite"
+        ></article>
+      </div>
+    </section>
+
+    <!-- ==================== 8. SPONSORSHIP ==================== -->
+    <section class="tab-panel" id="tab-sponsorship" data-tab="sponsorship" aria-labelledby="sponsor-heading">
+      <div class="panel-header">
+        <span class="eyebrow">Brand Collaboration</span>
+        <h2 id="sponsor-heading">Sponsorship Portal</h2>
+        <p class="panel-subtitle">
+          Connect your brand with an energetic, media-savvy youth audience at the 5th edition of Xavcomm.
+        </p>
+      </div>
+
+      <div class="sponsorship-portal-card">
+        <div class="sponsor-portal-icon" aria-hidden="true">🤝</div>
+        <h3>Partner With Xavcomm’27</h3>
+        <p>
+          As a confluence of talent and vision across journalism, filmmaking, advertising,
+          photography, and digital arts, Xavcomm’27 offers brands and organisations a dedicated
+          platform to engage with emerging storytellers and cultural leaders from colleges across
+          the region.
+        </p>
+        <p class="sponsor-note">
+          Click below to bypass directly to our dedicated Sponsorship Website, or reach out to our
+          conveners and organising desk for partnership decks.
+        </p>
+
+        <div class="sponsor-actions">
+          <a
+            id="sponsorship-bypass-link"
+            href="https://xavcomm27sponsor.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-gold-lg"
+          >
+            Visit Dedicated Sponsorship Website ↗
+          </a>
+          <a
+            href="mailto:xavcomm2027@gmail.com?subject=Xavcomm'27%20Sponsorship%20Enquiry"
+            class="btn btn-outline"
+          >
+            Email Sponsorship Desk (xavcomm2027@gmail.com)
+          </a>
+        </div>
+
+        <div class="sponsor-contact-mini">
+          <div>
+            <strong>Student Convener:</strong> Shomili Mukherjee (+91 74394 09936)
+          </div>
+          <div>
+            <strong>Professor Conveners:</strong> Dr. Somak Sen &amp; Dr. Sushmita Pandit
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Poster Fullscreen Modal -->
+  <div class="poster-modal" id="poster-modal" hidden role="dialog" aria-modal="true" aria-label="Expanded Official Poster">
+    <button class="modal-close-btn" id="poster-modal-close" aria-label="Close expanded poster">✕</button>
+    <div class="poster-modal-body" id="poster-modal-body"></div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Xavcomm’27 — Tapestry of Stories</h4>
+        <p>
+          Organised by the <strong>Department of Mass Communication</strong>,<br />
+          <strong>St. Xavier’s University, Kolkata</strong> (Action Area IIIB, New Town, Rajarhat)<br />
+          in association with St. Xavier’s University Kolkata Alumni Association.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Key Dates</h4>
+        <p>
+          <strong>Fest Commencement:</strong> 29th &amp; 30th January, 2027<br />
+          <strong>Competitive Events Day:</strong> 30th January, 2027<br />
+          <strong>Email:</strong> <a href="mailto:xavcomm2027@gmail.com">xavcomm2027@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Official Links</h4>
+        <ul class="footer-links">
+          <li>
+            <a
+              href="https://www.instagram.com/masscomm_sxu?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Mass Comm Instagram (@masscomm_sxu) ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://linktr.ee/xavcomm2027" target="_blank" rel="noopener noreferrer">
+              All Registration Forms (Linktree) ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://forms.gle/8692WxfpEBF1BT6EA" target="_blank" rel="noopener noreferrer">
+              College Representatives Registration ↗
+            </a>
+          </li>
+          <li>
+            <a href="https://xavcomm27sponsor.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Sponsorship Portal ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 Xavcomm’27 • Department of Mass Communication, St. Xavier’s University, Kolkata</span>
+      <span>Nihil Ultra</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
